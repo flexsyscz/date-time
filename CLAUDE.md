@@ -39,15 +39,16 @@ done
 
 ## Stav projektu
 
-- Poslední verze **v2.1.3** (tag na `main`, 2025-07-30). Patch tagy `v2.1.x` i `v1.0.x` leží na `main`, větev `release/2.1` neexistuje. Stará větev `v1.0` (= `v1.0.3`) je na GitHubu i GitLabu.
-- `framework` požaduje `^2.1`, používá jen `DateTimeProvider::now()` (`app/Model/UserAuthTokens/UserAuthTokensFacade.php`).
-- Verze **2.2** je připravená ve větvi `fixes-v2.2` (kroky 1–3 analýzy, necommitnuto): čeká na commit, PR a vydání. `CHANGELOG.md` má sekci 2.2 (unreleased), před vydáním doplnit datum.
+- Aktuální verze je **v2.2** (tag na `main`, vydaná 2026-12-14 přes PR #1), větev `release/2.2`. `branch-alias` `dev-main: 2.2-dev`. Starší patch tagy `v2.1.x` a `v1.0.x` leží na `main`, stará větev `v1.0` (= `v1.0.3`) zůstává na obou remotech.
+- `framework` požaduje `^2.2`, používá jen `DateTimeProvider::now()` (`app/Model/UserAuthTokens/UserAuthTokensFacade.php`).
+- Body z analýzy z 2026-12-14, které jdou udělat bez rozbití zpětné kompatibility, jsou hotové. Další změny zatím nejsou naplánované.
+- Změny se dělají ve vlastní větvi a do `main` jdou přes pull request na GitHubu.
 
 ## Analýza 2026-12-14
 
 Ověřeno v kopii projektu s nejnovějšími závislostmi (`localization` 2.1, `file-system` 2.2, `nextras/dbal` 5.0.7) na PHP 8.1–8.4.
 
-### Krok 1: infrastruktura podle `../CLAUDE.md` (hotovo 2026-12-14, větev `fixes-v2.2`, necommitnuto)
+### Krok 1: infrastruktura podle `../CLAUDE.md` (hotovo, vydáno ve v2.2)
 
 - `composer.json`: `php` `8.1 - 8.4`, `branch-alias` `dev-main: 2.2-dev`, přímá závislost `nette/neon ^3.4`, odebrán `nette/coding-standard`.
 - Přidány `dresscode.neon`, `.gitattributes`, `.github/workflows/tests.yml` (rozšíření `calendar`, `gd`, `fileinfo`, `iconv`), `CHANGELOG.md`; skripty převzaté z `file-system`; `phpstan.neon` kontroluje i `tests`.
@@ -56,7 +57,7 @@ Ověřeno v kopii projektu s nejnovějšími závislostmi (`localization` 2.1, `
 - Ověřeno: testy 8.1–8.4, PHPStan, DressCode a `--prefer-lowest` na 8.1.
 - Přidán remote `github-date-time`.
 
-### Kroky 2 a 3: opravy a vylepšení bez změny API (hotovo 2026-12-14, ve větvi `fixes-v2.2`, rozhodnutím uživatele do 2.2)
+### Kroky 2 a 3: opravy a vylepšení bez změny API (hotovo, rozhodnutím uživatele vydáno ve v2.2)
 
 - `isCurrentMonth()` porovnává `Y-m`; `isToday/Yesterday/Tomorrow/CurrentMonth/CurrentYear()` převádějí datum do zóny `now()`.
 - `ago()` pro budoucí datum vrací `in.*` („za 5 min.“), dřív „před …“.
