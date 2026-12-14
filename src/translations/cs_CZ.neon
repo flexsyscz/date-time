@@ -43,4 +43,39 @@ ago:
 		?: před %s měsíci
 	year:
 		1: před rokem
-		?: před %s roky
+		?: před %s lety
+in:
+	second:
+		1: za chvíli
+		2: za chvíli
+		?: za %s sek.
+	minute:
+		1: za minutu
+		?: za %s min.
+	hour:
+		1: za hodinu
+		?: za %s hod.
+	day:
+		1: zítra
+		2: pozítří
+		3: za 3 dny
+		4: za 4 dny
+		?: za %s dní
+	week:
+		1: za týden
+		2: za 2 týdny
+		3: za 3 týdny
+		4: za 4 týdny
+		?: za %s týdnů
+	month:
+		1: za měsíc
+		2: za 2 měsíce
+		3: za 3 měsíce
+		4: za 4 měsíce
+		?: za %s měsíců
+	year:
+		1: za rok
+		2: za 2 roky
+		3: za 3 roky
+		4: za 4 roky
+		?: za %s let
