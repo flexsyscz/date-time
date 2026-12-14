@@ -39,7 +39,7 @@ done
 
 ## Stav projektu
 
-- Aktuální verze je **v2.2** (tag na `main`, vydaná 2026-12-14 přes PR #1), větev `release/2.2`. `branch-alias` `dev-main: 2.2-dev`. Starší patch tagy `v2.1.x` a `v1.0.x` leží na `main`, stará větev `v1.0` (= `v1.0.3`) zůstává na obou remotech.
+- Aktuální verze je **v2.2** (tag na `main`, vydaná 2026-12-14 přes PR #1), větev `release/2.2`. `branch-alias` `dev-main: 2.2-dev`. Starší patch tagy `v2.1.x` a `v1.0.x` leží na `main`, větev `release/1.0` (= `v1.0.3`, do 2026-12-14 se jmenovala `v1.0`).
 - `framework` požaduje `^2.2`, používá jen `DateTimeProvider::now()` (`app/Model/UserAuthTokens/UserAuthTokensFacade.php`).
 - Body z analýzy z 2026-12-14, které jdou udělat bez rozbití zpětné kompatibility, jsou hotové. Další změny zatím nejsou naplánované.
 - Změny se dělají ve vlastní větvi a do `main` jdou přes pull request na GitHubu.
