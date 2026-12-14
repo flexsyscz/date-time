@@ -1,6 +1,14 @@
 Changelog
 =========
 
+Unreleased
+----------
+
+**Added**
+
+- License file.
+
+
 2.2 (2026-12-14)
 ----------------
 
