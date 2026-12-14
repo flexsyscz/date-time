@@ -1,12 +1,9 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Flexsyscz\DateTime;
 
 use DateTimeImmutable as DateTimeImmutableNative;
 use DateTimeZone;
-use Exception;
 use Flexsyscz\Localization\Translations\TranslatedComponent;
 use Nette\Utils\Strings;
 use Nextras\Dbal\Utils\DateTimeImmutable;
@@ -26,8 +23,7 @@ class DateTimeProvider
 		PublicHolidayChecker $publicHolidayChecker,
 		?string $formatDate = null,
 		?string $formatTime = null,
-	)
-	{
+	) {
 		$this->publicHolidayChecker = $publicHolidayChecker;
 
 		$this->locale['date'] = $formatDate ?? DateTimeFormat::Date->value;
@@ -42,33 +38,24 @@ class DateTimeProvider
 
 
 	/**
-	 * @param string $format
-	 * @param string $datetime
-	 * @param DateTimeZone|null $timezone
-	 * @return DateTimeImmutable|false
-	 * @throws Exception
+	 * Like the native createFromFormat(), keeps microseconds and the timezone or offset of the string.
+	 * The format 'c' accepts any format supported by the constructor and throws an exception instead of returning false.
+	 * @throws InvalidDateTimeException
 	 */
 	public static function createFromFormat(string $format, string $datetime, ?DateTimeZone $timezone = null): DateTimeImmutable|false
 	{
 		if ($format === 'c') {
 			try {
-				return new DateTimeImmutable($datetime);
-			} catch (Exception $e) {
+				return new DateTimeImmutable($datetime, $timezone);
+			} catch (\Throwable $e) {
 				throw new InvalidDateTimeException('Invalid datetime format', 0, $e);
 			}
 		}
 
 		$datetimeObject = DateTimeImmutableNative::createFromFormat($format, $datetime, $timezone);
-		if ($datetimeObject instanceof DateTimeImmutableNative) {
-			$now = self::now();
-			if ($timezone) {
-				$now = $now->setTimezone($timezone);
-			}
-
-			return $now->setTimestamp($datetimeObject->getTimestamp());
-		}
-
-		return false;
+		return $datetimeObject instanceof DateTimeImmutableNative
+			? DateTimeImmutable::createFromInterface($datetimeObject)
+			: false;
 	}
 
 
@@ -85,6 +72,7 @@ class DateTimeProvider
 		];
 
 		$diff = self::now()->diff($ago);
+		$prefix = $diff->invert ? 'ago' : 'in'; // invert is set for a date in the past
 		$values = [];
 		foreach ($params as $k => $n) {
 			if ($k === 'w') {
@@ -96,7 +84,7 @@ class DateTimeProvider
 
 		foreach ($values as $n => $v) {
 			if ($v > 0) {
-				return $this->translatorNamespace->translate(sprintf('ago.%s', $n), $v);
+				return $this->translatorNamespace->translate(sprintf('%s.%s', $prefix, $n), $v);
 			}
 		}
 
@@ -134,42 +122,42 @@ class DateTimeProvider
 	}
 
 
+	/**
+	 * @param callable(DateTimeImmutableNative): string $callback
+	 */
 	public function formatCallback(DateTimeImmutableNative $dateTime, callable $callback): string
 	{
-		return call_user_func($callback, $dateTime);
+		return $callback($dateTime);
 	}
 
-	
+
 	public function isToday(DateTimeImmutableNative $dateTime): bool
 	{
-		$mask = 'Y-m-d';
-		return self::now()->format($mask) === $dateTime->format($mask);
+		return self::isSameAsNow($dateTime, 'Y-m-d');
 	}
 
 
 	public function isYesterday(DateTimeImmutableNative $dateTime): bool
 	{
-		$mask = 'Y-m-d';
-		return self::now()->modify('-1 day')->format($mask) === $dateTime->format($mask);
+		return self::isSameAsNow($dateTime, 'Y-m-d', -1);
 	}
 
 
 	public function isTomorrow(DateTimeImmutableNative $dateTime): bool
 	{
-		$mask = 'Y-m-d';
-		return self::now()->modify('+1 day')->format($mask) === $dateTime->format($mask);
+		return self::isSameAsNow($dateTime, 'Y-m-d', 1);
 	}
 
 
 	public function isCurrentMonth(DateTimeImmutableNative $dateTime): bool
 	{
-		return self::now()->format('F') === $dateTime->format('F');
+		return self::isSameAsNow($dateTime, 'Y-m');
 	}
 
 
 	public function isCurrentYear(DateTimeImmutableNative $dateTime): bool
 	{
-		return self::now()->format('Y') === $dateTime->format('Y');
+		return self::isSameAsNow($dateTime, 'Y');
 	}
 
 
@@ -194,5 +182,20 @@ class DateTimeProvider
 	public function isWeekend(DateTimeImmutableNative $dateTime): bool
 	{
 		return (int) ($dateTime->format('N')) >= 6;
+	}
+
+
+	/**
+	 * Compares the date in the timezone of now(), i.e. the default one.
+	 */
+	private static function isSameAsNow(DateTimeImmutableNative $dateTime, string $mask, int $days = 0): bool
+	{
+		$now = self::now();
+		if ($days !== 0) {
+			$interval = new \DateInterval(sprintf('P%dD', abs($days)));
+			$now = $days > 0 ? $now->add($interval) : $now->sub($interval);
+		}
+
+		return $now->format($mask) === $dateTime->setTimezone($now->getTimezone())->format($mask);
 	}
 }

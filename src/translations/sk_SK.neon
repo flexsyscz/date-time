@@ -7,7 +7,7 @@ months:
 	june: jún
 	july: júl
 	august: august
-	september: septembra
+	september: september
 	october: október
 	november: november
 	december: december
@@ -44,3 +44,38 @@ ago:
 	year:
 		1: pred rokom
 		?: pred %s rokmi
+in:
+	second:
+		1: o chvíľu
+		2: o chvíľu
+		?: o %s sek.
+	minute:
+		1: o minútu
+		?: o %s min.
+	hour:
+		1: o hodinu
+		?: o %s hod.
+	day:
+		1: zajtra
+		2: pozajtra
+		3: o 3 dni
+		4: o 4 dni
+		?: o %s dní
+	week:
+		1: o týždeň
+		2: o 2 týždne
+		3: o 3 týždne
+		4: o 4 týždne
+		?: o %s týždňov
+	month:
+		1: o mesiac
+		2: o 2 mesiace
+		3: o 3 mesiace
+		4: o 4 mesiace
+		?: o %s mesiacov
+	year:
+		1: o rok
+		2: o 2 roky
+		3: o 3 roky
+		4: o 4 roky
+		?: o %s rokov

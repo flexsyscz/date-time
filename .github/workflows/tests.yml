@@ -1,0 +1,80 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: PHP ${{ matrix.php }}${{ matrix.dependencies == 'lowest' && ' (lowest deps)' || '' }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4']
+        dependencies: ['highest']
+        include:
+          - php: '8.1'
+            dependencies: 'lowest'
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: calendar, gd, fileinfo, iconv
+          coverage: none
+
+      - uses: ramsey/composer-install@v4
+        with:
+          dependency-versions: ${{ matrix.dependencies }}
+
+      - name: Tests
+        run: vendor/bin/tester -p php -C tests -s
+
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: output-php${{ matrix.php }}-${{ matrix.dependencies }}
+          path: tests/**/output
+          if-no-files-found: ignore
+
+  phpstan:
+    name: PHPStan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          extensions: calendar, gd, fileinfo, iconv
+          coverage: none
+
+      - uses: ramsey/composer-install@v4
+
+      - name: PHPStan
+        run: vendor/bin/phpstan analyse --no-progress
+
+  coding-standard:
+    name: Coding standard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # DressCode runs on PHP 8.4+ in its own environment, the target PHP version is read from composer.json
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: Install DressCode
+        run: composer create-project dresscode/dresscode:^1.4 temp/dresscode --no-dev --no-interaction --no-progress
+
+      - name: Coding standard
+        run: php temp/dresscode/bin/dresscode check

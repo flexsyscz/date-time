@@ -22,8 +22,8 @@ days:
 ago:
 	justNow: just now
 	second:
-		1: few moments ago
-		2: few moments ago
+		1: a few moments ago
+		2: a few moments ago
 		?: %s secs. ago
 	minute:
 		1: a minute ago
@@ -41,5 +41,28 @@ ago:
 		1: a month ago
 		?: %s months ago
 	year:
-		1: last year
+		1: a year ago
 		?: %s years ago
+in:
+	second:
+		1: in a few moments
+		2: in a few moments
+		?: in %s secs.
+	minute:
+		1: in a minute
+		?: in %s mins.
+	hour:
+		1: in an hour
+		?: in %s hrs.
+	day:
+		1: tomorrow
+		?: in %s days
+	week:
+		1: in a week
+		?: in %s weeks
+	month:
+		1: in a month
+		?: in %s months
+	year:
+		1: in a year
+		?: in %s years

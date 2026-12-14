@@ -1,5 +1,11 @@
+# Public holidays (days off), see PublicHolidayChecker for the format.
+# Years before 2000 are not covered.
+
+# Czech Republic, Act No. 245/2000 Coll.
 cs_CZ:
 	- 'Y-01-01'
+	- {easter: -2, since: 2016} # Good Friday
+	- {easter: 1} # Easter Monday
 	- 'Y-05-01'
 	- 'Y-05-08'
 	- 'Y-07-05'
@@ -10,24 +16,35 @@ cs_CZ:
 	- 'Y-12-24'
 	- 'Y-12-25'
 	- 'Y-12-26'
+
+# Slovakia, Act No. 241/1993 Coll. (1 September, 28 October and 17 November are state holidays, but not days off since 1 November 2025)
 sk_SK:
 	- 'Y-01-01'
 	- 'Y-01-06'
+	- {easter: -2} # Good Friday
+	- {easter: 1} # Easter Monday
 	- 'Y-05-01'
-	- 'Y-05-08'
+	- {date: 'Y-05-08', except: [2026]}
 	- 'Y-07-05'
 	- 'Y-08-29'
-	- 'Y-09-01'
-	- 'Y-09-15'
-	- 'Y-10-28'
+	- {date: 'Y-09-01', until: 2025}
+	- {date: 'Y-09-15', except: [2026]}
 	- 'Y-11-01'
-	- 'Y-11-17'
-	- 'Y-12-25'
-	- 'Y-12-26'
+	- {date: 'Y-11-17', until: 2024}
 	- 'Y-12-24'
 	- 'Y-12-25'
 	- 'Y-12-26'
+
+# United States, federal holidays (5 U.S.C. 6103), without the observed days of holidays falling on a weekend
 en_US:
-	- 'Y-01-01'
-	- 'Y-12-26'
-	- 'Y-12-27'
+	- {date: 'Y-01-01'}
+	- {relative: 'third monday of january', since: 1986} # Martin Luther King Jr. Day
+	- {relative: 'third monday of february'} # Washington's Birthday
+	- {relative: 'last monday of may'} # Memorial Day
+	- {date: 'Y-06-19', since: 2021} # Juneteenth
+	- {date: 'Y-07-04'}
+	- {relative: 'first monday of september'} # Labor Day
+	- {relative: 'second monday of october'} # Columbus Day
+	- {date: 'Y-11-11'} # Veterans Day
+	- {relative: 'fourth thursday of november'} # Thanksgiving Day
+	- {date: 'Y-12-25'}

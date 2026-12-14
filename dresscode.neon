@@ -1,0 +1,7 @@
+# DressCode (https://dresscode.run): runs on PHP 8.4+, the target PHP version is read from require.php in composer.json
+use:
+	- nette
+
+paths:
+	- src
+	- tests
